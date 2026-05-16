@@ -1,0 +1,180 @@
+{
+  "flags": [
+    {
+      "key": "new_ui",
+      "name": "新UI界面",
+      "description": "启用新版用户界面",
+      "enabled": true,
+      "defaultValue": false,
+      "rules": [
+        {
+          "type": "userId",
+          "userIds": [
+            "user1",
+            "user2",
+            "admin"
+          ]
+        },
+        {
+          "type": "percentage",
+          "percentage": 30
+        }
+      ]
+    },
+    {
+      "key": "dark_mode",
+      "name": "暗黑模式",
+      "description": "启用暗黑模式支持",
+      "enabled": true,
+      "defaultValue": false,
+      "rules": [
+        {
+          "type": "environment",
+          "environments": [
+            "dev",
+            "staging"
+          ]
+        },
+        {
+          "type": "attribute",
+          "attributes": {
+            "country": "CN",
+            "version": "2.0"
+          }
+        }
+      ]
+    },
+    {
+      "key": "premium_feature",
+      "name": "高级功能",
+      "description": "高级用户专属功能",
+      "enabled": true,
+      "defaultValue": false,
+      "rules": [
+        {
+          "type": "combined",
+          "environments": [
+            "prod"
+          ],
+          "attributes": {
+            "plan": "premium"
+          }
+        }
+      ]
+    },
+    {
+      "key": "test_feature",
+      "name": "测试功能",
+      "description": "测试功能描述",
+      "enabled": true,
+      "defaultValue": false,
+      "rules": []
+    },
+    {
+      "key": "test_combined",
+      "name": "组合规则测试OR",
+      "description": "测试OR组合规则",
+      "enabled": true,
+      "defaultValue": false,
+      "rules": [
+        {
+          "type": "combined",
+          "operator": "OR",
+          "userIds": [
+            "user_test"
+          ],
+          "environments": [
+            "prod"
+          ]
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-05-16T18:08:01+08:00",
+      "operator": "test-admin",
+      "action": "update",
+      "flagKey": "test_combined",
+      "changes": {
+        "new": {
+          "key": "test_combined",
+          "name": "组合规则测试OR",
+          "description": "测试OR组合规则",
+          "enabled": true,
+          "defaultValue": false,
+          "rules": [
+            {
+              "type": "combined",
+              "operator": "OR",
+              "userIds": [
+                "user_test"
+              ],
+              "environments": [
+                "prod"
+              ]
+            }
+          ]
+        },
+        "old": {
+          "key": "test_combined",
+          "name": "组合规则测试",
+          "description": "测试AND/OR组合规则",
+          "enabled": true,
+          "defaultValue": false,
+          "rules": [
+            {
+              "type": "combined",
+              "operator": "AND",
+              "userIds": [
+                "user_test"
+              ],
+              "environments": [
+                "prod"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "timestamp": "2026-05-16T18:07:36+08:00",
+      "operator": "test-admin",
+      "action": "create",
+      "flagKey": "test_combined",
+      "changes": {
+        "defaultValue": false,
+        "description": "测试AND/OR组合规则",
+        "enabled": true,
+        "key": "test_combined",
+        "name": "组合规则测试",
+        "rules": [
+          {
+            "environments": [
+              "prod"
+            ],
+            "operator": "AND",
+            "type": "combined",
+            "userIds": [
+              "user_test"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-05-16T18:01:18+08:00",
+      "operator": "admin",
+      "action": "create",
+      "flagKey": "test_feature",
+      "changes": {
+        "defaultValue": false,
+        "description": "测试功能描述",
+        "enabled": true,
+        "key": "test_feature",
+        "name": "测试功能",
+        "rules": []
+      }
+    }
+  ]
+}
